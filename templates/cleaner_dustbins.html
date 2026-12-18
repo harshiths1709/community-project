@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Dustbins{% endblock %}
+
+{% block head %}<meta http-equiv="refresh" content="3">{% endblock %}
+
+{% block content %}
+    <h2>Dustbin status</h2>
+    <p class="small">This page refreshes every 3 seconds.</p>
+
+    {% include "bins_grid.html" %}
+{% endblock %}

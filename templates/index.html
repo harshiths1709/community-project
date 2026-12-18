@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- This line makes the page fit properly on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Waste Management System - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page">
+
+    <!-- LEFT SIDE: project title -->
+    <div class="intro">
+
+        <!-- To add a college logo: remove this comment, put logo.png inside the static folder
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="College logo" class="logo">
+        -->
+
+        <h1>Smart Waste Management System</h1>
+        <p>Live dustbin levels, quick complaints and faster cleaning.</p>
+
+        <!-- To add a college name: remove this comment and write your college name
+        <p class="college">Government Engineering College, Hassan</p>
+        -->
+    </div>
+
+    <!-- RIGHT SIDE: login and register -->
+    <div class="card">
+
+        <!-- Two hidden radio buttons decide which tab is open (no JavaScript needed).
+             Flask sends active_tab = "register" if registration needs to stay open. -->
+        <input type="radio" name="tab" id="tab-login" {% if active_tab != 'register' %}checked{% endif %}>
+        <input type="radio" name="tab" id="tab-register" {% if active_tab == 'register' %}checked{% endif %}>
+
+        <div class="tabs">
+            <label for="tab-login">Login</label>
+            <label for="tab-register">Register</label>
+        </div>
+
+        <!-- Messages from Flask, for example "Wrong password" or "Registered successfully" -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="message {{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- LOGIN FORM -->
+        <form action="/login" method="POST" class="login-form">
+
+            <div class="role-box">
+                <input type="radio" name="role" id="role-user" value="user" checked>
+                <label for="role-user">User</label>
+
+                <input type="radio" name="role" id="role-cleaner" value="cleaner">
+                <label for="role-cleaner">Cleaner</label>
+
+                <input type="radio" name="role" id="role-admin" value="admin">
+                <label for="role-admin">Admin</label>
+            </div>
+
+            <label for="login-username">Username</label>
+            <input type="text" name="username" id="login-username" required>
+
+            <label for="login-password">Password</label>
+            <input type="password" name="password" id="login-password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <!-- REGISTER FORM (only for users, admin account is created by you in Python) -->
+        <form action="/register" method="POST" class="register-form">
+
+            <label for="reg-name">Full name</label>
+            <input type="text" name="full_name" id="reg-name" required>
+
+            <label for="reg-username">Username</label>
+            <input type="text" name="username" id="reg-username" required>
+
+            <label for="reg-password">Password</label>
+            <input type="password" name="password" id="reg-password" minlength="6" required>
+
+            <label for="reg-confirm">Confirm password</label>
+            <input type="password" name="confirm_password" id="reg-confirm" minlength="6" required>
+
+            <button type="submit">Create account</button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

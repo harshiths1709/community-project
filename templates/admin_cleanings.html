@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Cleaning updates{% endblock %}
+
+{% block content %}
+    <h2>Cleaning updates from cleaners</h2>
+    <p class="small">A cleaner sends these after cleaning a dustbin. The dustbin level itself still comes only from the Arduino. Reload the page to see new updates.</p>
+
+    {% if cleanings %}
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>No.</th><th>Dustbin</th><th>Cleaner</th><th>Note</th>
+                <th>Photo</th><th>Sent on</th><th>Status</th><th>Action</th>
+            </tr>
+            {% for k in cleanings %}
+            <tr>
+                <td>{{ k.id }}</td>
+                <td>{{ k.location }} ({{ k.bin_id }})</td>
+                <td>{{ k.cleaner }}</td>
+                <td>{{ k.note or '-' }}</td>
+                <td>
+                    <a href="/photo/{{ k.photo }}" target="_blank">
+                        <img src="/photo/{{ k.photo }}" class="thumb" alt="Photo of the cleaned dustbin">
+                    </a>
+                </td>
+                <td>{{ k.time }}</td>
+                <td><span class="badge {{ k.status|lower }}">{{ k.status }}</span></td>
+                <td class="actions">
+                    {% if k.status == 'Submitted' %}
+                        <form action="/admin/cleanings/{{ k.id }}/verify" method="POST">
+                            <button type="submit" class="small-btn">Verify</button>
+                        </form>
+                    {% else %}-{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+        <p class="small">No cleaning updates yet.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Report cleaning{% endblock %}
+
+{% block content %}
+    <h2>Tell the admin you cleaned a dustbin</h2>
+
+    <form action="/cleaner/cleaned" method="POST" enctype="multipart/form-data" class="box">
+        <label for="bin_id">Which dustbin did you clean?</label>
+        <select name="bin_id" id="bin_id" required>
+            {% for b in bins %}
+                <option value="{{ b.id }}">{{ b.location }} ({{ b.id }})</option>
+            {% endfor %}
+        </select>
+
+        <label for="photo">Photo of the cleaned place</label>
+        <input type="file" name="photo" id="photo" accept="image/*" required>
+
+        <label for="note">Note (optional)</label>
+        <textarea name="note" id="note" rows="3" maxlength="300"></textarea>
+
+        <button type="submit">Send to admin</button>
+    </form>
+
+    <h2>My cleaning updates</h2>
+
+    {% if cleanings %}
+    <div class="table-wrap">
+        <table>
+            <tr><th>Dustbin</th><th>Note</th><th>Photo</th><th>Sent on</th><th>Status</th></tr>
+            {% for k in cleanings %}
+            <tr>
+                <td>{{ k.location }} ({{ k.bin_id }})</td>
+                <td>{{ k.note or '-' }}</td>
+                <td>
+                    <a href="/photo/{{ k.photo }}" target="_blank">
+                        <img src="/photo/{{ k.photo }}" class="thumb" alt="Photo of the cleaned dustbin">
+                    </a>
+                </td>
+                <td>{{ k.time }}</td>
+                <td><span class="badge {{ k.status|lower }}">{{ k.status }}</span></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+        <p class="small">You have not sent any update yet.</p>
+    {% endif %}
+{% endblock %}

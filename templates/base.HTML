@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- This line makes the page fit properly on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} - Smart Waste Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+<!-- Top bar and menu, shared by all dashboard pages -->
+<header>
+    <div class="top">
+        <span class="brand">Smart Waste Management System</span>
+        <span class="who">
+            {{ session['full_name'] }} ({{ session['role'] }})
+            <a href="/logout">Logout</a>
+        </span>
+    </div>
+
+    <nav>
+        {% if session['role'] == 'admin' %}
+            <a href="/admin" class="{% if page == 'bins' %}active{% endif %}">Dustbins</a>
+            <a href="/admin/reports" class="{% if page == 'reports' %}active{% endif %}">
+                Reports{% if pending_count %} ({{ pending_count }} pending){% endif %}
+            </a>
+            <a href="/admin/cleanings" class="{% if page == 'cleanings' %}active{% endif %}">
+                Cleaning updates{% if submitted_count %} ({{ submitted_count }} new){% endif %}
+            </a>
+            <a href="/admin/cleaners" class="{% if page == 'cleaners' %}active{% endif %}">Cleaners</a>
+
+        {% elif session['role'] == 'cleaner' %}
+            <a href="/cleaner" class="{% if page == 'tasks' %}active{% endif %}">
+                My tasks{% if task_count %} ({{ task_count }}){% endif %}
+            </a>
+            <a href="/cleaner/dustbins" class="{% if page == 'bins' %}active{% endif %}">Dustbins</a>
+            <a href="/cleaner/cleaned" class="{% if page == 'cleaned' %}active{% endif %}">Report cleaning</a>
+
+        {% else %}
+            <a href="/user" class="{% if page == 'bins' %}active{% endif %}">Dustbins</a>
+            <a href="/report" class="{% if page == 'reports' %}active{% endif %}">Report a problem</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+    <!-- Messages from Flask -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="message {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

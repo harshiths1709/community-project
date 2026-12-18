@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+    <h2>Reports from users</h2>
+    <p class="small">Reload the page to see new reports.</p>
+
+    {% if reports %}
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>No.</th><th>Dustbin</th><th>Problem</th><th>Details</th>
+                <th>Reported by</th><th>Reported on</th><th>Status</th>
+                <th>Cleaner</th><th>Photo after cleaning</th><th>Action</th>
+            </tr>
+            {% for r in reports %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.location }} ({{ r.bin_id }})</td>
+                <td>{{ r.problem }}</td>
+                <td>{{ r.details or '-' }}</td>
+                <td>{{ r.reporter }}</td>
+                <td>{{ r.time }}</td>
+                <td><span class="badge {{ r.status|lower|replace(' ', '-') }}">{{ r.status }}</span></td>
+                <td>{{ r.cleaner or '-' }}</td>
+                <td>
+                    {% if r.clean_photo %}
+                        <a href="/photo/{{ r.clean_photo }}" target="_blank">
+                            <img src="/photo/{{ r.clean_photo }}" class="thumb" alt="Photo after cleaning">
+                        </a>
+                        <p class="small">{{ r.cleaned_time }}</p>
+                        {% if r.clean_note %}<p class="small">Note: {{ r.clean_note }}</p>{% endif %}
+                    {% else %}-{% endif %}
+                </td>
+                <td class="actions">
+                    {% if r.status == 'Pending' or r.status == 'Accepted' or (r.status == 'Forwarded to cleaner' and not r.cleaner_id) %}
+                        {% if cleaners %}
+                        <form action="/admin/reports/{{ r.id }}/forward" method="POST">
+                            <select name="cleaner_id" class="inline-select" required>
+                                <option value="">Choose cleaner</option>
+                                {% for c in cleaners %}
+                                    <option value="{{ c.id }}">{{ c.full_name }}</option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit" class="small-btn dark">Send to cleaner</button>
+                        </form>
+                        {% else %}
+                            <span class="small">No cleaner yet. <a href="/admin/cleaners">Add a cleaner</a> first.</span>
+                        {% endif %}
+                    {% endif %}
+
+                    {% if r.status == 'Pending' or r.status == 'Accepted' %}
+                        <form action="/admin/reports/{{ r.id }}/reject" method="POST">
+                            <button type="submit" class="small-btn danger">Reject (invalid)</button>
+                        </form>
+                    {% endif %}
+
+                    {% if r.status == 'Rejected' or r.status == 'Cleaned' or (r.status == 'Forwarded to cleaner' and r.cleaner_id) %}-{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+        <p class="small">No reports yet.</p>
+    {% endif %}
+{% endblock %}

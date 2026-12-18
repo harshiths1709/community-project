@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}My tasks{% endblock %}
+
+{% block content %}
+    <h2>Tasks to clean</h2>
+
+    {% if open_tasks %}
+        {% for t in open_tasks %}
+        <div class="box">
+            <p><strong>{{ t.location }} ({{ t.bin_id }})</strong></p>
+            <p>Problem: {{ t.problem }}</p>
+            {% if t.details %}<p>Details: {{ t.details }}</p>{% endif %}
+            <p class="small">Reported by {{ t.reporter }} on {{ t.time }}</p>
+
+            <!-- enctype is needed to upload a photo -->
+            <form action="/cleaner/tasks/{{ t.id }}/done" method="POST" enctype="multipart/form-data">
+                <label for="photo-{{ t.id }}">Photo of the cleaned place</label>
+                <input type="file" name="photo" id="photo-{{ t.id }}" accept="image/*" required>
+
+                <label for="note-{{ t.id }}">Note (optional)</label>
+                <textarea name="note" id="note-{{ t.id }}" rows="2" maxlength="300"></textarea>
+
+                <button type="submit">Mark as cleaned</button>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="small">No tasks right now. Tasks sent by the admin will appear here.</p>
+    {% endif %}
+
+    <h2>Cleaned tasks</h2>
+
+    {% if done_tasks %}
+    <div class="table-wrap">
+        <table>
+            <tr><th>Dustbin</th><th>Problem</th><th>Cleaned on</th><th>Note</th><th>Photo</th></tr>
+            {% for t in done_tasks %}
+            <tr>
+                <td>{{ t.location }} ({{ t.bin_id }})</td>
+                <td>{{ t.problem }}</td>
+                <td>{{ t.cleaned_time }}</td>
+                <td>{{ t.clean_note or '-' }}</td>
+                <td>
+                    <a href="/photo/{{ t.clean_photo }}" target="_blank">
+                        <img src="/photo/{{ t.clean_photo }}" class="thumb" alt="Photo after cleaning">
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+        <p class="small">Nothing cleaned yet.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,350 @@
+/* ---------- Basic setup ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #e8f3ea;
+    color: #1f3326;
+}
+
+h2 {
+    margin: 10px 0 14px 0;
+}
+
+/* ---------- Top bar and menu ---------- */
+header {
+    background: #1e6b3a;
+    color: #ffffff;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 20px;
+}
+
+.brand {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.who a {
+    color: #ffffff;
+    margin-left: 10px;
+    text-decoration: underline;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 0 20px;
+    background: #165229;
+}
+
+nav a {
+    padding: 10px 14px;
+    color: #cfe9d6;
+    text-decoration: none;
+}
+
+nav a.active {
+    color: #ffffff;
+    border-bottom: 3px solid #ffffff;
+}
+
+main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.small {
+    font-size: 0.9rem;
+    color: #4d6b57;
+    margin: 6px 0;
+}
+
+/* ---------- Messages from Flask ---------- */
+.message {
+    margin: 0 0 14px 0;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.message.error {
+    background: #fde8e8;
+    color: #9b1c1c;
+}
+
+.message.success {
+    background: #def5e5;
+    color: #14532d;
+}
+
+/* ---------- Dustbin cards ---------- */
+/* cards fill the width automatically: many per row on computer, one on phone */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.bin {
+    background: #ffffff;
+    border: 1px solid #b9d9c2;
+    border-top: 6px solid #9aa8a0;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.bin-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.percent {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 6px 0;
+}
+
+.bar {
+    height: 12px;
+    background: #e3ece5;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #9aa8a0;
+}
+
+/* colour of the card by status */
+.bin.low    { border-top-color: #2e9e57; }
+.bin.medium { border-top-color: #e0a020; }
+.bin.full   { border-top-color: #d64545; }
+
+.low .bar-fill    { background: #2e9e57; }
+.medium .bar-fill { background: #e0a020; }
+.full .bar-fill   { background: #d64545; }
+
+/* ---------- Small status labels ---------- */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #e8ecea;
+    color: #4a5550;
+}
+
+.badge.low                  { background: #def5e5; color: #14532d; }
+.badge.medium               { background: #fdf1d3; color: #7a4e00; }
+.badge.full                 { background: #fde8e8; color: #9b1c1c; }
+.badge.pending              { background: #fdf1d3; color: #7a4e00; }
+.badge.accepted             { background: #dbeafe; color: #1e3a8a; }
+.badge.forwarded-to-cleaner { background: #def5e5; color: #14532d; }
+
+/* ---------- Admin summary boxes ---------- */
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.stat {
+    background: #ffffff;
+    border: 1px solid #b9d9c2;
+    border-radius: 10px;
+    padding: 12px 18px;
+}
+
+.stat .number {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-right: 6px;
+}
+
+/* ---------- Report form ---------- */
+.box {
+    max-width: 520px;
+    background: #ffffff;
+    border: 1px solid #b9d9c2;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.box label {
+    display: block;
+    margin: 14px 0 6px 0;
+}
+
+.box label:first-child {
+    margin-top: 0;
+}
+
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid #9cc4a6;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+select:focus,
+textarea:focus {
+    outline: 2px solid #1e6b3a;
+    border-color: #1e6b3a;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: #1e6b3a;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #165229;
+}
+
+/* ---------- Tables ---------- */
+/* on a phone the table scrolls sideways instead of breaking the page */
+.table-wrap {
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #b9d9c2;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e3ece5;
+    vertical-align: top;
+}
+
+th {
+    background: #f1f8f3;
+    white-space: nowrap;
+}
+
+.actions form {
+    display: inline-block;
+    margin: 0 4px 4px 0;
+}
+
+.small-btn {
+    width: auto;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.small-btn.dark {
+    background: #3a4a40;
+}
+
+.small-btn.dark:hover {
+    background: #25302a;
+}
+
+/* ---------- Phone screens ---------- */
+@media (max-width: 600px) {
+    main {
+        padding: 14px;
+    }
+
+    .top {
+        padding: 12px 14px;
+    }
+
+    nav {
+        padding: 0 14px;
+    }
+}
+
+/* ---------- Added for cleaner pages: text boxes, photos ---------- */
+input[type="text"],
+input[type="password"],
+input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid #9cc4a6;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: 2px solid #1e6b3a;
+    border-color: #1e6b3a;
+}
+
+/* small photo in tables, click it to open the full photo */
+.thumb {
+    width: 90px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #b9d9c2;
+    display: block;
+}
+
+/* dropdown placed next to a small button */
+.inline-select {
+    width: auto;
+    max-width: 160px;
+    padding: 6px;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+
+.badge.cleaned,
+.badge.verified  { background: #def5e5; color: #14532d; }
+.badge.submitted { background: #fdf1d3; color: #7a4e00; }
+
+/* ---------- Reject button and Rejected label ---------- */
+.small-btn.danger {
+    background: #b3261e;
+}
+
+.small-btn.danger:hover {
+    background: #8c1d18;
+}
+
+.badge.rejected {
+    background: #fde8e8;
+    color: #9b1c1c;
+}

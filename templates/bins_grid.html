@@ -1,0 +1,24 @@
+<div class="grid">
+    {% for b in bins %}
+    <div class="bin {{ b.status|lower|replace(' ', '-') }}">
+        <div class="bin-head">
+            <strong>{{ b.location }}</strong>
+            <span class="small">{{ b.id }}</span>
+        </div>
+
+        <div class="percent">{% if b.level is none %}--{% else %}{{ b.level }}%{% endif %}</div>
+
+        <div class="bar">
+            <div class="bar-fill" style="width: {{ b.level or 0 }}%"></div>
+        </div>
+
+        <span class="badge {{ b.status|lower|replace(' ', '-') }}">{{ b.status }}</span>
+
+        {% if b.is_real %}
+            <p class="small">Last update: {{ b.last_update }}</p>
+        {% else %}
+            <p class="small">Demo data</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Report a problem{% endblock %}
+
+{% block content %}
+    <h2>Report a problem</h2>
+
+    <form action="/report" method="POST" class="box">
+        <label for="bin_id">Which dustbin?</label>
+        <select name="bin_id" id="bin_id" required>
+            {% for b in bins %}
+                <option value="{{ b.id }}">{{ b.location }} ({{ b.id }})</option>
+            {% endfor %}
+        </select>
+
+        <label for="problem">What is the problem?</label>
+        <select name="problem" id="problem" required>
+            {% for p in problems %}
+                <option value="{{ p }}">{{ p }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="details">More details (optional)</label>
+        <textarea name="details" id="details" rows="3" maxlength="300"></textarea>
+
+        <button type="submit">Submit report</button>
+    </form>
+
+    <h2>My reports</h2>
+
+    {% if reports %}
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Dustbin</th><th>Problem</th><th>Details</th><th>Reported on</th>
+                <th>Status</th><th>Photo after cleaning</th>
+            </tr>
+            {% for r in reports %}
+            <tr>
+                <td>{{ r.location }} ({{ r.bin_id }})</td>
+                <td>{{ r.problem }}</td>
+                <td>{{ r.details or '-' }}</td>
+                <td>{{ r.time }}</td>
+                <td>
+                    <span class="badge {{ r.status|lower|replace(' ', '-') }}">{{ r.status }}</span>
+                    {% if r.status == 'Rejected' %}
+                        <p class="small">The admin marked this report as invalid.</p>
+                    {% endif %}
+                    {% if r.cleaner and r.status == 'Cleaned' %}
+                        <p class="small">Cleaned by {{ r.cleaner }}<br>{{ r.cleaned_time }}</p>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if r.clean_photo %}
+                        <a href="/photo/{{ r.clean_photo }}" target="_blank">
+                            <img src="/photo/{{ r.clean_photo }}" class="thumb" alt="Photo after cleaning">
+                        </a>
+                    {% else %}-{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+        <p class="small">You have not reported anything yet.</p>
+    {% endif %}
+{% endblock %}

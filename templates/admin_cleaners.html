@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Cleaners{% endblock %}
+
+{% block content %}
+    <h2>Add a cleaner</h2>
+
+    <form action="/admin/cleaners" method="POST" class="box">
+        <label for="full_name">Full name</label>
+        <input type="text" name="full_name" id="full_name" required>
+
+        <label for="username">Username for the cleaner</label>
+        <input type="text" name="username" id="username" required>
+
+        <label for="password">Password for the cleaner</label>
+        <input type="text" name="password" id="password" minlength="6" required>
+
+        <p class="small">Write the password down and give it to the cleaner. It is saved in a secret (hashed) form, so it cannot be shown again.</p>
+
+        <button type="submit">Create cleaner account</button>
+    </form>
+
+    <h2>All cleaners</h2>
+
+    {% if cleaners %}
+    <div class="table-wrap">
+        <table>
+            <tr><th>Name</th><th>Username</th><th>Tasks waiting</th></tr>
+            {% for c in cleaners %}
+            <tr>
+                <td>{{ c.full_name }}</td>
+                <td>{{ c.username }}</td>
+                <td>{{ c.open_tasks }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+        <p class="small">No cleaners yet. Add the first one above.</p>
+    {% endif %}
+{% endblock %}
